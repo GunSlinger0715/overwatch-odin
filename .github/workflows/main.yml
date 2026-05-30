@@ -1,0 +1,41 @@
+# =========================================================
+# Odin Continuous Integration Workflow
+#
+# Purpose:
+# Validate adjudication logic and
+# decision engine integrity.
+#
+# Philosophy:
+# Wisdom Before Action.
+# =========================================================
+
+name: Odin Tests
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  test:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Odin Tests
+        run: |
+          python -m tests.test_judge
