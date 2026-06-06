@@ -1,36 +1,34 @@
 # =========================================================
-# Odin Adjudication Engine
+# Odin Judgement Engine
 #
 # Purpose:
-# Evaluate findings and determine
-# appropriate operational decisions.
+# Convert intelligence classifications
+# into operational decisions.
 #
 # Philosophy:
 # Wisdom Before Action.
 # =========================================================
 
+from models.decision import Decision
+
 
 def judge_finding(classification):
-    """
-    Determine operational decision.
-    """
-
-    if classification == "MISCONFIGURATION":
-        return {
-            "decision": "CORRECTABLE",
-            "recommended_action":
-                "ROUTE_TO_FORGE"
-        }
 
     if classification == "MALICIOUS":
-        return {
-            "decision": "ESCALATE",
-            "recommended_action":
-                "ROUTE_TO_THOR"
-        }
 
-    return {
-        "decision": "HOLD",
-        "recommended_action":
-            "ROUTE_TO_BLACK_CELLS"
-    }
+        return Decision(
+            decision="ESCALATE",
+            recommended_action="ROUTE_TO_THOR"
+        )
+
+    if classification == "MISCONFIGURATION":
+
+        return Decision(
+            decision="CORRECTABLE",
+            recommended_action="ROUTE_TO_FORGE"
+        )
+
+    return Decision(
+        decision="HOLD",
+        recommended_action="ROUTE_TO_BLACK_CELLS"
+    )
