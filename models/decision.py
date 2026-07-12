@@ -35,7 +35,7 @@ class Decision:
             f"Decision("
             f"decision='{self.decision}', "
             f"recommended_action='{self.recommended_action}',"
-            f"reason={self.reason}', "
+            f"reason='{self.reason}', "
             f"confidence={self.confidence}"
             f")"
         )
